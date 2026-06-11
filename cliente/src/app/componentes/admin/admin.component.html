@@ -1,0 +1,774 @@
+<div class="admin-layout-container">
+
+  <!-- BARRA LATERAL (SIDEBAR) -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-wrap">
+        <svg class="sidebar-logo-icon" viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M12 3L1 9l11 6l9-4.91V17h2V9L12 3z" />
+          <path fill="currentColor" opacity="0.5"
+            d="M21.9 11.23L12 16.63L2.1 11.23V17c0 1.1.9 2 2 2h15.8c1.1 0 2-.9 2-2v-5.77z" />
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">M. Cáceres</span>
+          <span class="logo-subtitle">Colegio Nacional</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="avatar-wrap">
+        <span class="avatar-letter">A</span>
+        <span class="status-indicator online"></span>
+      </div>
+      <div class="profile-info">
+        <span class="profile-name">Administrador</span>
+        <span class="profile-role">Control General</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="vistaActual === 'menu'" (click)="cambiarVista('menu')">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor"
+            d="M10 20H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 .3-.7l7-6a1 1 0 0 1 1.4 0l7 6c.2.2.3.4.3.7v7a1 1 0 0 1-1 1h-5v-6h-4v6z" />
+        </svg>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-item" [class.active]="vistaActual === 'docentes'" (click)="cambiarVista('docentes')">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor"
+            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+        </svg>
+        <span>Docentes</span>
+      </button>
+
+      <button class="nav-item" [class.active]="vistaActual === 'matricula'" (click)="cambiarVista('matricula')">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M12 3L1 9l11 6l9-4.91V17h2V9L12 3z" />
+          <path fill="currentColor" opacity="0.5"
+            d="M21.9 11.23L12 16.63L2.1 11.23V17c0 1.1.9 2 2 2h15.8c1.1 0 2-.9 2-2v-5.77z" />
+        </svg>
+        <span>Aulas / Secciones</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="cerrarSesion()" class="btn-logout-sidebar">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18">
+          <path fill="currentColor"
+            d="M13 3h-2v10h2V3zm4.5 1.5l-1.4 1.4c2.4 2.4 2.4 6.3 0 8.7s-6.3 2.4-8.7 0c-2.4-2.4-2.4-6.3 0-8.7L6 4.5C2.8 7.7 2.8 12.9 6 16.1s8.3 3.2 11.5 0 3.2-8.3 0-11.6z" />
+        </svg>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="admin-main-content">
+
+    <!-- HEADER DEL CONTENIDO -->
+    <header class="content-header">
+      <div class="header-left">
+        <h2 class="current-view-title">
+          @if (vistaActual === 'menu') { Dashboard / Resumen }
+          @if (vistaActual === 'docentes') { Gestión de Docentes }
+          @if (vistaActual === 'matricula') { Gestión de Aulas y Secciones }
+        </h2>
+        <p class="header-subtitle">Bienvenido al sistema de administración académica</p>
+      </div>
+      <div class="header-right">
+        <div class="date-badge">
+          <span class="calendar-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"
+              style="vertical-align: middle; margin-right: 4px;">
+              <path
+                d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
+            </svg>
+          </span>
+          <span>{{ todayDate | date:'longDate' }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace-area">
+      <!-- VISTA DASHBOARD (MENU) -->
+      @if (vistaActual === 'menu') {
+      <div class="dashboard-grid-main">
+
+        <!-- SECCIÓN IZQUIERDA (MÉTRICAS + BANNER + MÓDULOS) -->
+        <div class="dashboard-left-col">
+
+          <!-- Banner Bienvenida -->
+          <div class="welcome-banner-premium">
+            <div class="welcome-text">
+              <h3>¡Bienvenido al Panel de Control!</h3>
+              <p>Monitoree la asistencia en tiempo real, gestione el personal docente y supervise el estado de la
+                matrícula escolar de manera eficiente y centralizada.</p>
+            </div>
+            <div class="welcome-visual">
+              <svg viewBox="0 0 100 100" class="welcome-svg" width="90" height="90">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8" />
+                <path d="M35,50 L45,60 L65,40" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Tarjetas de Estado -->
+          <div class="stats-grid-premium">
+            <div class="stat-card-premium stat-docentes">
+              <div class="card-glow"></div>
+              <div class="stat-icon-wrap-premium">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path
+                    d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Docentes</span>
+                <span class="stat-number">{{ listaProfesores().length }}</span>
+                <span class="stat-trend">Registrados</span>
+              </div>
+            </div>
+
+            <div class="stat-card-premium stat-aulas">
+              <div class="card-glow"></div>
+              <div class="stat-icon-wrap-premium">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M12 3L1 9l11 6l9-4.91V17h2V9L12 3z" />
+                  <path opacity="0.5" d="M21.9 11.23L12 16.63L2.1 11.23V17c0 1.1.9 2 2 2h15.8c1.1 0 2-.9 2-2v-5.77z" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Aulas Activas</span>
+                <span class="stat-number">{{ secciones().length }}</span>
+                <span class="stat-trend">En Secundaria</span>
+              </div>
+            </div>
+
+            <div class="stat-card-premium stat-server">
+              <div class="card-glow"></div>
+              <div class="stat-icon-wrap-premium">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path
+                    d="M19 13H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zM9 19H7v-2h2v2zm10 0h-6v-2h6v2zm0-10H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zM9 9H7V7h2v2zm10 0h-6V7h6v2zM19 3H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 9H7V7h2v2zm10 0h-6V7h6v2z" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Estado Servidor</span>
+                <div class="status-row">
+                  <span class="stat-status">En línea</span>
+                  <span class="pulse-dot"></span>
+                </div>
+                <span class="stat-trend">API v2.0 Activa</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SECCIÓN DERECHA (GRÁFICO DONUT DE PORCENTAJES) -->
+        <div class="dashboard-right-col">
+          @if (datosDashboard(); as d) {
+          <div class="attendance-summary-card-premium">
+            <div class="card-header-simple">
+              <h4>Distribución de Asistencia</h4>
+              <span class="subtitle">Estado de la asistencia el día de hoy</span>
+            </div>
+
+            <div class="donut-chart-container">
+              <div class="donut-chart-wrapper-premium">
+                <!-- SVG Donut Chart con filtros de sombra y glow -->
+                <svg width="240" height="240" viewBox="0 0 120 120" class="donut-svg-premium">
+                  <defs>
+                    <filter id="shadow-present" x="-20%" y="-20%" width="140%" height="140%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#27ae60" flood-opacity="0.3" />
+                    </filter>
+                    <filter id="shadow-late" x="-20%" y="-20%" width="140%" height="140%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#f39c12" flood-opacity="0.3" />
+                    </filter>
+                    <filter id="shadow-absent" x="-20%" y="-20%" width="140%" height="140%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#e74c3c" flood-opacity="0.3" />
+                    </filter>
+                  </defs>
+
+                  <!-- Anillo base de fondo -->
+                  <circle cx="60" cy="60" r="50" class="donut-bg-ring-premium"></circle>
+
+                  @if (d.hoy.total > 0) {
+                  <!-- Segmento Presentes -->
+                  <circle cx="60" cy="60" r="50" class="donut-segment-premium segment-present"
+                    [attr.stroke-dasharray]="presentesDash()" stroke-dashoffset="0"
+                    [class.highlighted]="segmentoActivo() === 'presentes'"
+                    [class.faded]="segmentoActivo() !== null && segmentoActivo() !== 'presentes'"
+                    (mouseenter)="segmentoActivo.set('presentes')" (mouseleave)="segmentoActivo.set(null)"
+                    filter="url(#shadow-present)">
+                  </circle>
+
+                  <!-- Segmento Tardanzas -->
+                  <circle cx="60" cy="60" r="50" class="donut-segment-premium segment-late"
+                    [attr.stroke-dasharray]="tardanzasDash()" [attr.stroke-dashoffset]="tardanzasOffset()"
+                    [class.highlighted]="segmentoActivo() === 'tardanzas'"
+                    [class.faded]="segmentoActivo() !== null && segmentoActivo() !== 'tardanzas'"
+                    (mouseenter)="segmentoActivo.set('tardanzas')" (mouseleave)="segmentoActivo.set(null)"
+                    filter="url(#shadow-late)">
+                  </circle>
+
+                  <!-- Segmento Faltas -->
+                  <circle cx="60" cy="60" r="50" class="donut-segment-premium segment-absent"
+                    [attr.stroke-dasharray]="faltasDash()" [attr.stroke-dashoffset]="faltasOffset()"
+                    [class.highlighted]="segmentoActivo() === 'faltas'"
+                    [class.faded]="segmentoActivo() !== null && segmentoActivo() !== 'faltas'"
+                    (mouseenter)="segmentoActivo.set('faltas')" (mouseleave)="segmentoActivo.set(null)"
+                    filter="url(#shadow-absent)">
+                  </circle>
+                  } @else {
+                  <circle cx="60" cy="60" r="50" class="donut-segment-premium segment-empty"></circle>
+                  }
+                </svg>
+
+                <!-- Centro del Donut Dinámico -->
+                <div class="donut-center-text-premium">
+                  <span class="center-number-premium">{{ textoCentroDonut() }}</span>
+                  <span class="center-label-premium">{{ subtextoCentroDonut() }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Leyendas Interactivas (Databoxes Integrados) -->
+            <div class="legends-list-premium">
+
+              <div class="legend-item-premium item-present" [class.highlighted]="segmentoActivo() === 'presentes'"
+                (mouseenter)="segmentoActivo.set('presentes')" (mouseleave)="segmentoActivo.set(null)">
+                <div class="legend-header">
+                  <div class="title-wrap">
+                    <span class="dot present"></span>
+                    <span class="label">Presentes</span>
+                  </div>
+                  <span class="percentage">{{ presentesPct() | number:'1.0-0' }}%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar fill-present" [style.width.%]="presentesPct()"></div>
+                </div>
+                <div class="legend-footer">
+                  <span class="count">{{ d.hoy.presentes }} Alumnos</span>
+                </div>
+              </div>
+
+              <div class="legend-item-premium item-late" [class.highlighted]="segmentoActivo() === 'tardanzas'"
+                (mouseenter)="segmentoActivo.set('tardanzas')" (mouseleave)="segmentoActivo.set(null)">
+                <div class="legend-header">
+                  <div class="title-wrap">
+                    <span class="dot late"></span>
+                    <span class="label">Tardanzas</span>
+                  </div>
+                  <span class="percentage">{{ tardanzasPct() | number:'1.0-0' }}%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar fill-late" [style.width.%]="tardanzasPct()"></div>
+                </div>
+                <div class="legend-footer">
+                  <span class="count">{{ d.hoy.tardanzas }} Alumnos</span>
+                </div>
+              </div>
+
+              <div class="legend-item-premium item-absent" [class.highlighted]="segmentoActivo() === 'faltas'"
+                (mouseenter)="segmentoActivo.set('faltas')" (mouseleave)="segmentoActivo.set(null)">
+                <div class="legend-header">
+                  <div class="title-wrap">
+                    <span class="dot absent"></span>
+                    <span class="label">Faltas</span>
+                  </div>
+                  <span class="percentage">{{ faltasPct() | number:'1.0-0' }}%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar fill-absent" [style.width.%]="faltasPct()"></div>
+                </div>
+                <div class="legend-footer">
+                  <span class="count">{{ d.hoy.faltas }} Alumnos</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          }
+        </div>
+
+      </div>
+      }
+
+      <!-- VISTA GESTIÓN DOCENTES -->
+      @if (vistaActual === 'docentes') {
+      <div class="admin-card-container">
+        <div class="docentes-layout-premium">
+
+          <!-- Formulario de Registro/Edición -->
+          <div class="form-card-premium">
+            <h3 class="form-card-title">
+              {{ docenteEditando ? 'Actualizar Docente' : 'Registrar Nuevo Docente' }}
+            </h3>
+            <p class="form-card-subtitle">Complete la información obligatoria del docente</p>
+
+            <div class="form-grid">
+              <div class="form-group-premium">
+                <label>Número de DNI</label>
+                <input #formDni type="text" [value]="docenteEditando ? docenteEditando.dni : ''"
+                  placeholder="DNI del docente" />
+              </div>
+
+              <div class="form-group-premium">
+                <label>Contraseña de Acceso</label>
+                <input #formPass type="text" [value]="docenteEditando ? docenteEditando.contrasena : ''"
+                  placeholder="Contraseña asignada" />
+              </div>
+
+              <div class="form-group-premium">
+                <label>Nombres</label>
+                <input #formNom type="text" [value]="docenteEditando ? docenteEditando.nombres : ''"
+                  placeholder="Nombres del docente" />
+              </div>
+
+              <div class="form-group-premium">
+                <label>Apellidos</label>
+                <input #formApe type="text" [value]="docenteEditando ? docenteEditando.apellidos : ''"
+                  placeholder="Apellidos del docente" />
+              </div>
+            </div>
+
+            <div class="form-actions-premium">
+              <button class="btn-primary-premium" [class.btn-edit]="docenteEditando"
+                (click)="guardarProfesor(formDni.value, formPass.value, formNom.value, formApe.value); formDni.value=''; formPass.value=''; formNom.value=''; formApe.value=''">
+                {{ docenteEditando ? 'Actualizar Datos' : 'Registrar Docente' }}
+              </button>
+              @if (docenteEditando) {
+              <button class="btn-secondary-premium"
+                (click)="cancelarEdicion(); formDni.value=''; formPass.value=''; formNom.value=''; formApe.value=''">
+                Cancelar Edición
+              </button>
+              }
+            </div>
+          </div>
+
+          <!-- Tabla de Docentes Registrados -->
+          <div class="table-card-premium">
+            <div class="table-card-header-premium">
+              <div class="title-wrap">
+                <h3>Docentes Registrados</h3>
+                <p class="subtitle">Lista total de profesores del colegio</p>
+              </div>
+              <div class="badge-total">{{ listaProfesores().length }} Docentes</div>
+            </div>
+
+            @if (listaProfesores().length === 0) {
+            <div class="empty-state-card">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" style="color: var(--text-muted);">
+                  <path
+                    d="M16.5 12c1.38 0 2.49-1.12 2.49-2.5S17.88 7 16.5 7C15.12 7 14 8.12 14 9.5s1.12 2.5 2.5 2.5zM9 11c1.66 0 2.99-1.34 2.99-3S10.66 5 9 5 6 6.34 6 8s1.34 3 3 3zm7.5 3c-1.83 0-5.5.92-5.5 2.75V19h11v-2.25c0-1.83-3.67-2.75-5.5-2.75zM9 13c-2.33 0-7 1.17-7 3.5V19h7v-2.25c0-.85.33-1.8 1-2.52-.94-.12-1.78-.23-1-.23z" />
+                </svg>
+              </div>
+              <p class="empty-title">Sin docentes registrados</p>
+              <p class="empty-desc">Utilice el formulario de la izquierda para agregar docentes al sistema.</p>
+            </div>
+            } @else {
+            <div class="table-wrap-premium">
+              <table class="table-premium">
+                <thead>
+                  <tr>
+                    <th>Número DNI</th>
+                    <th>Apellidos y Nombres</th>
+                    <th style="text-align: center;">Contraseña</th>
+                    <th style="text-align: center;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (p of listaProfesores(); track p.id_docente) {
+                  <tr class="table-row-premium">
+                    <td class="td-code">{{ p.dni }}</td>
+                    <td class="td-name-premium">{{ p.apellidos }}, {{ p.nombres }}</td>
+                    <td class="td-pass-premium" style="text-align: center;">{{ p.contrasena }}</td>
+                    <td class="td-actions-premium">
+                      <button (click)="cargarDatosEdicion(p)" class="btn-action-edit">
+                        Editar
+                      </button>
+                      <button (click)="eliminarProfesor(p.id_docente)" class="btn-action-delete">
+                        Eliminar
+                      </button>
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            }
+          </div>
+
+        </div>
+      </div>
+      }
+
+      <!-- VISTA GESTIÓN AULAS -->
+      @if (vistaActual === 'matricula') {
+      <div class="admin-card-container">
+        @if (!seccionActiva) {
+
+        <!-- Formulario Crear Sección -->
+        <div class="secciones-form-card-premium">
+          <div class="form-header-side">
+            <h3 class="form-card-title">{{ seccionEditando ? 'Actualizar Sección' : 'Crear Nueva Sección' }}</h3>
+            <p class="form-card-subtitle">Especifique el grado y la letra identificadora del aula</p>
+          </div>
+
+          <div class="secciones-form-premium">
+            <div class="form-group-premium flex-1">
+              <label>Grado Escolar</label>
+              <input type="text" [ngModel]="formGrado()" (ngModelChange)="formGrado.set($event)"
+                placeholder="Ej: 1, 2, 3..." />
+            </div>
+            <div class="form-group-premium flex-1">
+              <label>Letra de Sección</label>
+              <input type="text" [ngModel]="formLetra()" (ngModelChange)="formLetra.set($event)"
+                placeholder="Ej: A, B, C..." maxlength="1" />
+            </div>
+            <div class="form-actions-row">
+              <button (click)="guardarSeccion()" class="btn-save-seccion-premium">
+                {{ seccionEditando ? 'Actualizar' : 'Crear Aula' }}
+              </button>
+              @if (seccionEditando) {
+              <button (click)="cancelarEdicionSeccion()" class="btn-cancel-seccion-premium">Cancelar</button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista y Cuadrícula de Secciones -->
+        <div class="aulas-grid-header">
+          <h3 class="section-title">Aulas y Secciones Configuradas</h3>
+          <p class="section-description">Seleccione un aula para ver su nómina de estudiantes, agregar cursos y asignar
+            profesores.</p>
+        </div>
+
+        <div class="aulas-grid-premium">
+          @for (s of seccionesFiltradas(); track s.id_seccion) {
+          <div class="aula-card-premium" (click)="abrirSeccion(s)">
+            <div class="aula-color-bar"></div>
+            <div class="aula-card-body-premium">
+              <span class="aula-level">Secundaria</span>
+              <h2 class="aula-name-premium">{{ s.grado }}{{ s.letra ? ' "' + s.letra + '"' : '' }}</h2>
+              <div class="aula-card-footer">
+                <span class="aula-link-premium">Gestionar Aula ➔</span>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+
+        <!-- Tabla de secciones rápidas en la parte inferior para edición o eliminación rápida -->
+        <div class="table-card-premium" style="margin-top: 30px;">
+          <div class="table-card-header-premium">
+            <div class="title-wrap">
+              <h3>Listado Rápido de Secciones</h3>
+              <p class="subtitle">Edición y eliminación de aulas en el sistema</p>
+            </div>
+          </div>
+          <div class="table-wrap-premium">
+            <table class="table-premium">
+              <thead>
+                <tr>
+                  <th>Grado</th>
+                  <th>Letra / Sección</th>
+                  <th style="text-align: center;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of seccionesFiltradas(); track s.id_seccion) {
+                <tr class="table-row-premium">
+                  <td style="font-weight: 700; color: var(--navy);">{{ s.grado }}° de Secundaria</td>
+                  <td style="font-weight: 700; color: var(--gold);">{{ s.letra ? '"' + s.letra + '"' : '(Sin letra)' }}
+                  </td>
+                  <td class="td-actions-premium">
+                    <button (click)="editarSeccion(s)" class="btn-action-edit">Editar</button>
+                    <button (click)="eliminarSeccion(s.id_seccion)" class="btn-action-delete">Eliminar</button>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        } @else {
+
+        <!-- DETALLE DE AULA SELECCIONADA -->
+        <div class="seccion-detail-premium">
+
+          <div class="detail-header-row">
+            <button (click)="volverATarjetas()" class="btn-back-premium">
+              Volver a las aulas
+            </button>
+            <div class="detail-title-wrap">
+              <span class="detail-badge">Sección Activa</span>
+              <h2 class="seccion-title-premium">
+                Aula: {{ seccionActiva.grado }}{{ seccionActiva.letra ? ' "' + seccionActiva.letra + '"' : '' }}
+              </h2>
+            </div>
+          </div>
+
+          <div class="detail-two-col-layout">
+
+            <!-- Columna Izquierda: Asignación de Cursos y Carga de Alumnos -->
+            <div class="detail-left-side">
+
+              <!-- Tarjeta de Asignación de Cursos -->
+              <div class="classroom-inner-card">
+                <h4 class="inner-card-title">Asignación de Cursos y Horarios</h4>
+                <p class="inner-card-subtitle">Asigne un curso al aula indicando el docente responsable</p>
+
+                <div class="form-grid-mini">
+                  <div class="form-group-premium">
+                    <label>Profesor Asignado</label>
+                    <select [ngModel]="profesorParaAsignar()" (ngModelChange)="profesorParaAsignar.set($event)">
+                      <option value="">-- Seleccionar Profesor --</option>
+                      @for (p of listaProfesores(); track p.id_docente) {
+                      <option [value]="p.id_docente">{{ p.apellidos }}, {{ p.nombres }}</option>
+                      }
+                    </select>
+                  </div>
+
+                  <div class="form-group-premium">
+                    <label>Nombre del Curso</label>
+                    <input type="text" [ngModel]="cursoParaAsignar()" (ngModelChange)="cursoParaAsignar.set($event)"
+                      placeholder="Ej: Matemática" />
+                  </div>
+                </div>
+
+                <button (click)="asignarCurso()" class="btn-assign-premium">
+                  Asignar Curso al Aula
+                </button>
+
+                <!-- Tabla de Cursos Asignados en esta Aula -->
+                <div class="table-wrap-premium-mini">
+                  <table class="table-premium mini">
+                    <thead>
+                      <tr>
+                        <th>Curso / Materia</th>
+                        <th>Profesor Responsable</th>
+                        <th style="text-align: center;">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (h of horariosCargados(); track h.id_horario) {
+                      <tr class="table-row-premium">
+                        <td style="font-weight: 700; color: var(--navy-mid);">{{ h.curso }}</td>
+                        <td>{{ h.nombres }} {{ h.apellidos }}</td>
+                        <td style="text-align: center;">
+                          <button (click)="quitarAsignacion(h.id_horario)" class="btn-action-delete-mini">
+                            Quitar
+                          </button>
+                        </td>
+                      </tr>
+                      }
+                      @if (horariosCargados().length === 0) {
+                      <tr>
+                        <td colspan="3" class="empty-text-mini">
+                          Aún no hay cursos asignados para esta sección.
+                        </td>
+                      </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tarjeta de Carga de Excel -->
+              <div class="classroom-inner-card excel-card">
+                <h4 class="inner-card-title">Cargar Nómina de Alumnos</h4>
+                <p class="inner-card-subtitle">Suba el archivo de Excel (.xlsx) con los datos de los estudiantes</p>
+
+                <div class="excel-upload-zone-premium">
+                  <div class="upload-icon-label">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"
+                      style="vertical-align: middle; margin-right: 6px;">
+                      <path
+                        d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z" />
+                    </svg>
+                    Seleccione archivo excel
+                  </div>
+                  <input #fileInput type="file" (change)="onFileSelected($event)" accept=".xlsx, .xls"
+                    class="upload-input-premium" />
+                </div>
+
+                <div class="excel-actions-row">
+                  <button (click)="subirLista(fileInput)" class="btn-upload-premium"
+                    [class.disabled]="!archivoSeleccionado" [disabled]="!archivoSeleccionado">
+                    Cargar Alumnos
+                  </button>
+                  <button (click)="descargarConsolidadoAula()" class="btn-download-pdf-premium">
+                    Descargar Nómina (PDF)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Columna Derecha: Tabla Completa de Alumnos -->
+            <div class="detail-right-side">
+
+              <div class="classroom-inner-card list-card">
+                <div class="alumnos-list-header">
+                  <div class="title-wrap">
+                    <h4 class="inner-card-title">Alumnos Registrados</h4>
+                    <p class="inner-card-subtitle">Estudiantes matriculados en esta sección</p>
+                  </div>
+                  <div class="header-actions" style="display: flex; gap: 8px; align-items: center;">
+                    <span class="students-badge">{{ listaAlumnosVista().length }} Alumnos</span>
+                    <button (click)="abrirFormNuevoEstudiante()" class="btn-primary-premium" style="padding: 8px 12px; font-size: 12px; border-radius: 8px;">
+                      + Agregar Alumno
+                    </button>
+                    @if (listaAlumnosVista().length > 0) {
+                    <button (click)="vaciarSeccion()" class="btn-empty-premium">
+                      Vaciar Lista
+                    </button>
+                    }
+                  </div>
+                </div>
+
+                @if (listaAlumnosVista().length > 0) {
+                <div class="table-wrap-premiumscroll">
+                  <table class="table-premium">
+                    <thead>
+                      <tr>
+                        <th>Cod. Alumno</th>
+                        <th>Número DNI</th>
+                        <th>Apellidos y Nombres</th>
+                        <th style="text-align: center;">Tutor / Apoderado</th>
+                        <th style="text-align: center;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (a of listaAlumnosVista(); track a.id_estudiante) {
+                      <tr class="table-row-premium">
+                        <td class="td-code">{{ a.codigo_estudiante }}</td>
+                        <td class="td-dni-premium">{{ a.dni_estudiante ? a.dni_estudiante : 'Sin DNI' }}</td>
+                        <td class="td-name-premium">{{ a.apellidos }} {{ a.nombres }}</td>
+                        <td style="text-align: center;" class="td-apoderado-premium">
+                          @if (a.nombre_tutor || a.apellido_tutor) {
+                            <div class="tutor-name" style="font-weight: 600; color: var(--navy-mid); font-size: 13px;">
+                              {{ a.nombre_tutor }} {{ a.apellido_tutor }}
+                            </div>
+                            @if (a.telefono_apoderado) {
+                              <span class="phone-badge" style="font-size: 11px; opacity: 0.85; margin-top: 2px; display: inline-block;">
+                                Telf: {{ a.telefono_apoderado }}
+                              </span>
+                            }
+                          } @else if (a.telefono_apoderado) {
+                            <span class="phone-badge">Telf: {{ a.telefono_apoderado }}</span>
+                          } @else {
+                            <span class="no-phone">Sin registro</span>
+                          }
+                        </td>
+                        <td class="td-actions-premium" style="text-align: center; gap: 4px;">
+                          <button (click)="abrirFormEditarEstudiante(a)" class="btn-action-edit">
+                            Editar
+                          </button>
+                          <button (click)="eliminarEstudiante(a.id_estudiante)" class="btn-action-delete">
+                            Eliminar
+                          </button>
+                        </td>
+                      </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                } @else {
+                <div class="empty-state-card" style="padding: 50px 20px;">
+                  <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor"
+                      style="color: var(--text-muted);">
+                      <path
+                        d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                    </svg>
+                  </div>
+                  <p class="empty-title">Aula sin estudiantes</p>
+                  <p class="empty-desc">Esta sección está vacía. Use el módulo de carga de la izquierda para importar
+                    los estudiantes.</p>
+                </div>
+                }
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        }
+      </div>
+      }
+
+    </div>
+  </main>
+
+  <!-- MODAL DE AGREGAR / EDITAR ESTUDIANTE -->
+  @if (mostrarFormEstudiante()) {
+  <div class="student-modal-overlay">
+    <div class="student-modal-card">
+      <div class="student-modal-header">
+        <h3>{{ estudianteEditando ? 'Editar Estudiante' : 'Registrar Estudiante' }}</h3>
+        <button (click)="cancelarFormEstudiante()" class="btn-close-modal">&times;</button>
+      </div>
+      
+      <div class="student-modal-body">
+        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group-premium">
+            <label>Nombres *</label>
+            <input type="text" [ngModel]="formEstNombres()" (ngModelChange)="formEstNombres.set($event)" placeholder="Ej: Juan Carlos" />
+          </div>
+          <div class="form-group-premium">
+            <label>Apellidos *</label>
+            <input type="text" [ngModel]="formEstApellidos()" (ngModelChange)="formEstApellidos.set($event)" placeholder="Ej: Quispe Condori" />
+          </div>
+          <div class="form-group-premium">
+            <label>DNI *</label>
+            <input type="text" [ngModel]="formEstDni()" (ngModelChange)="formEstDni.set($event)" placeholder="Ej: 77123456" />
+          </div>
+          <div class="form-group-premium">
+            <label>Código Estudiante (Opcional)</label>
+            <input type="text" [ngModel]="formEstCodigo()" (ngModelChange)="formEstCodigo.set($event)" placeholder="Ej: EST-998811" />
+          </div>
+          <div class="form-group-premium">
+            <label>Nº Orden (Opcional)</label>
+            <input type="number" [ngModel]="formEstNroOrden()" (ngModelChange)="formEstNroOrden.set($event)" placeholder="Ej: 1" />
+          </div>
+          <div class="form-group-premium">
+            <label>Teléfono Apoderado (Opcional)</label>
+            <input type="text" [ngModel]="formEstTelefonoApoderado()" (ngModelChange)="formEstTelefonoApoderado.set($event)" placeholder="Ej: 999888777" />
+          </div>
+          <div class="form-group-premium">
+            <label>Nombre del Tutor/Apoderado</label>
+            <input type="text" [ngModel]="formEstNombreTutor()" (ngModelChange)="formEstNombreTutor.set($event)" placeholder="Ej: Maria" />
+          </div>
+          <div class="form-group-premium">
+            <label>Apellido del Tutor/Apoderado</label>
+            <input type="text" [ngModel]="formEstApellidoTutor()" (ngModelChange)="formEstApellidoTutor.set($event)" placeholder="Ej: Quispe" />
+          </div>
+          <div class="form-group-premium" style="grid-column: span 2;">
+            <label>Correo del Tutor/Apoderado</label>
+            <input type="email" [ngModel]="formEstCorreoTutor()" (ngModelChange)="formEstCorreoTutor.set($event)" placeholder="Ej: tutor@gmail.com" />
+          </div>
+        </div>
+      </div>
+
+      <div class="student-modal-footer">
+        <button (click)="guardarEstudiante()" class="btn-primary-premium">
+          {{ estudianteEditando ? 'Actualizar Alumno' : 'Registrar Alumno' }}
+        </button>
+        <button (click)="cancelarFormEstudiante()" class="btn-secondary-premium">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>

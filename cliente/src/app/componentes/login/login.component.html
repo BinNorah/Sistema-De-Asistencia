@@ -1,0 +1,82 @@
+<div class="login-container">
+
+  <div class="login-left">
+    <div class="institutional-info">
+      <div class="school-logo">
+        <img src="logo-mc.png" alt="Logo Mariscal Caceres" />
+      </div>
+      <h1 class="school-name">G.U.E. Mariscal Caceres</h1>
+      <div class="gold-line"></div>
+      <p class="school-motto">Educacion de calidad con valores</p>
+      <p class="school-subtitle">Sistema de Control de Asistencia Docente</p>
+    </div>
+    <div class="left-footer">
+      <span class="year-text">© 2026 Derechos Reservados - By Norah</span>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="form-wrapper">
+
+      <h2 class="form-title">Acceso al Sistema</h2>
+      <p class="form-subtitle">Ingrese sus credenciales para continuar</p>
+
+      <div class="tab-selector">
+        <button class="tab-btn" [class.active]="tipoAcceso === 'docente'" (click)="cambiarAcceso('docente')">
+          Docente
+        </button>
+        <button class="tab-btn" [class.active]="tipoAcceso === 'admin'" (click)="cambiarAcceso('admin')">
+          Administrador
+        </button>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">
+          @if (tipoAcceso === 'admin') {
+          Usuario
+          } @else {
+          DNI
+          }
+        </label>
+        <div class="input-field">
+          <span class="input-icon icon-user"></span>
+          <input type="text" [(ngModel)]="dni"
+            [placeholder]="tipoAcceso === 'admin' ? 'Ingrese su usuario' : 'Ingrese su DNI'" autocomplete="off"
+            (keyup.enter)="ingresar()" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Contrasena</label>
+        <div class="input-field">
+          <span class="input-icon icon-lock"></span>
+          <input type="password" [(ngModel)]="password" placeholder="Ingrese su contrasena"
+            (keyup.enter)="ingresar()" />
+        </div>
+      </div>
+
+      @if (mensajeError()) {
+      <div class="error-message">
+        <span class="error-icon"></span>
+        {{ mensajeError() }}
+      </div>
+      }
+
+      <button class="btn-ingresar" (click)="ingresar()">
+        Ingresar
+      </button>
+
+      <p class="footer-text">
+        @if (tipoAcceso === 'docente') {
+        Es administrador?
+        <span class="link-text" (click)="cambiarAcceso('admin')">Ingrese aqui</span>
+        } @else {
+        Es docente?
+        <span class="link-text" (click)="cambiarAcceso('docente')">Ingrese aqui</span>
+        }
+      </p>
+
+    </div>
+  </div>
+
+</div>

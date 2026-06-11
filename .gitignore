@@ -1,0 +1,6 @@
+node_modules/
+.angular/
+dist/
+.wwebjs_auth/
+.wwebjs_cache/
+.vscode/

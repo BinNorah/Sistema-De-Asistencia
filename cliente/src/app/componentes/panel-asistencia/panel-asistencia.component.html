@@ -1,0 +1,457 @@
+<div class="docente-layout-container">
+
+  <!-- BARRA LATERAL (SIDEBAR) -->
+  <aside class="docente-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-wrap">
+        <svg class="sidebar-logo-icon" viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M12 3L1 9l11 6l9-4.91V17h2V9L12 3z" />
+          <path fill="currentColor" opacity="0.5"
+            d="M21.9 11.23L12 16.63L2.1 11.23V17c0 1.1.9 2 2 2h15.8c1.1 0 2-.9 2-2v-5.77z" />
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">M. Cáceres</span>
+          <span class="logo-subtitle">Colegio Nacional</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="avatar-wrap">
+        <span class="avatar-letter">P</span>
+        <span class="status-indicator online"></span>
+      </div>
+      <div class="profile-info">
+        @if (docente) {
+        <span class="profile-name">Prof. {{ docente.nombres }}</span>
+        <span class="profile-role">Personal Docente</span>
+        } @else {
+        <span class="profile-name">Cargando...</span>
+        <span class="profile-role">Docente</span>
+        }
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="vistaDocente === 'cursos'" (click)="cambiarVistaDocente('cursos')">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M12 3L1 9l11 6l9-4.91V17h2V9L12 3z" />
+          <path fill="currentColor" opacity="0.5"
+            d="M21.9 11.23L12 16.63L2.1 11.23V17c0 1.1.9 2 2 2h15.8c1.1 0 2-.9 2-2v-5.77z" />
+        </svg>
+        <span>Mis Cursos</span>
+      </button>
+
+      <button class="nav-item" [class.active]="vistaDocente === 'reportes'" (click)="cambiarVistaDocente('reportes')">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor"
+            d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+        </svg>
+        <span>Generar Reportes</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="cerrarSesion()" class="btn-logout-sidebar">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18">
+          <path fill="currentColor"
+            d="M13 3h-2v10h2V3zm4.5 1.5l-1.4 1.4c2.4 2.4 2.4 6.3 0 8.7s-6.3 2.4-8.7 0c-2.4-2.4-2.4-6.3 0-8.7L6 4.5C2.8 7.7 2.8 12.9 6 16.1s8.3 3.2 11.5 0 3.2-8.3 0-11.6z" />
+        </svg>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="docente-main-content">
+
+    <!-- HEADER DEL CONTENIDO -->
+    <header class="content-header">
+      <div class="header-left">
+        <h2 class="current-view-title">
+          @if (vistaDocente === 'cursos') {
+          @if (cursoActivo) { Toma de Asistencia / {{ cursoActivo.curso }} } @else { Mis Aulas Asignadas }
+          }
+          @if (vistaDocente === 'reportes') { Sistema de Reportes y Notificaciones }
+        </h2>
+        <p class="header-subtitle">
+          @if (docente) { Prof. {{ docente.nombres }} {{ docente.apellidos }} }
+        </p>
+      </div>
+      <div class="header-right">
+        <div class="date-badge">
+          <span class="calendar-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"
+              style="vertical-align: middle; margin-right: 4px;">
+              <path
+                d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
+            </svg>
+          </span>
+          <span>{{ fechaHoy }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace-area">
+
+      <!-- SECCIÓN VISTA CURSOS -->
+      @if (vistaDocente === 'cursos') {
+
+      @if (!cursoActivo) {
+      <!-- GRID DE CURSOS -->
+      <div class="courses-container-premium">
+        <h3 class="section-title">Mis Aulas y Cursos Asignados ({{ misCursos().length }})</h3>
+
+        @if (misCursos().length === 0) {
+        <div class="empty-courses-premium">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor" style="color: var(--text-muted);">
+              <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+            </svg>
+          </div>
+          <p class="empty-title">Sin aulas asignadas</p>
+          <p class="empty-desc">Usted no tiene cursos asignados por el administrador todavía.</p>
+        </div>
+        } @else {
+        <div class="courses-grid-premium">
+          @for (c of misCursos(); track c.id_horario) {
+          <div class="course-card-premium">
+            <div class="course-card-color-bar" [style.background]="getColorFondo(c.curso)"></div>
+            <div class="course-card-body-premium">
+              <span class="course-badge" [style.background]="getColorFondo(c.curso) + '20'"
+                [style.color]="getColorFondo(c.curso)">
+                {{ c.curso }}
+              </span>
+              <h3 class="course-name-premium">{{ c.curso }}</h3>
+              <p class="course-classroom-premium">Aula: {{ c.grado }}° de Secundaria "{{ c.letra }}"</p>
+
+              <div class="course-card-footer-premium">
+                <button (click)="abrirCurso(c)" class="btn-take-attendance-premium">
+                  Tomar Asistencia
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        }
+      </div>
+      } @else {
+
+      <!-- DETALLE TOMA DE ASISTENCIA -->
+      <div class="attendance-workspace">
+
+        <div class="back-row">
+          <button (click)="volverACursos()" class="btn-back-premium">
+            Volver a Mis Cursos
+          </button>
+        </div>
+
+        <!-- BLOQUEO SOLO INFORMATIVO (YA NO BLOQUEA) -->
+        @if (estadoBloqueo() === 'cargando') {
+        <div class="bloqueo-card-premium loading">
+          <div class="bloqueo-spinner"></div>
+          <p>Verificando horario de clase programado...</p>
+        </div>
+        }
+
+        @if (estadoBloqueo() === 'bloqueado') {
+        <div class="bloqueo-card-premium blocked" style="background: #fef9e6; border-left: 4px solid #f39c12;">
+          <div class="bloqueo-icon-wrap" style="background: #fef0cc;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="#e67e22">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+            </svg>
+          </div>
+          <div class="bloqueo-text-wrap">
+            <h3 style="color: #e67e22;">Horario No Programado</h3>
+            <p>{{ mensajeBloqueo() || 'No tienes una clase programada en este momento.' }}</p>
+            <span class="bloqueo-time-info" style="color: #e67e22;">
+              Hora actual: {{ fechaHoy }}
+            </span>
+            <button (click)="forzarModoAsistencia()"
+              style="margin-top: 12px; padding: 8px 16px; background: #e67e22; color: white; border: none; border-radius: 6px; cursor: pointer;">
+              Registrar Asistencia de Todos Modos
+            </button>
+          </div>
+        </div>
+        }
+
+        @if (estadoBloqueo() === 'permitido') {
+
+        <div class="attendance-card-premium">
+
+          <div class="attendance-header-info">
+            <div class="info-group">
+              <span class="classroom-badge">{{ cursoActivo.grado }}° "{{ cursoActivo.letra }}"</span>
+              <h3>Tomar Asistencia - {{ cursoActivo.curso }}</h3>
+            </div>
+
+            <!-- Calendario Dropdown -->
+            <div class="calendario-asistencia-premium">
+              <button (click)="mostrarCalendario.set(!mostrarCalendario())" class="btn-fecha-premium">
+                {{ fechaSeleccionada().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long',
+                year: 'numeric', timeZone: 'America/Lima' }) }}
+              </button>
+
+              @if (mostrarCalendario()) {
+              <div class="calendario-popup-premium">
+                <div class="calendario-header-premium">
+                  <button (click)="cambiarMes(-1)">&lt;</button>
+                  <span>{{ meses[mesActual()] }} {{ anioActual() }}</span>
+                  <button (click)="cambiarMes(1)">&gt;</button>
+                </div>
+                <div class="calendario-dias-nombres-premium">
+                  <span>Dom</span><span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span>
+                </div>
+                <div class="calendario-grid-premium">
+                  @for (d of diasCalendario(); track $index) {
+                  @if (d.vacio) {
+                  <div class="dia-vacio"></div>
+                  } @else {
+                  <div class="dia-premium" [class.hoy]="d.esHoy" [class.seleccionado]="d.esSeleccionado"
+                    (click)="seleccionarFecha(d.fecha)">
+                    {{ d.dia }}
+                  </div>
+                  }
+                  }
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+
+          @if (listaAlumnos().length === 0) {
+          <div class="empty-state-card" style="padding: 40px 20px;">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor" style="color: var(--text-muted);">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+              </svg>
+            </div>
+            <p class="empty-title">Sin alumnos registrados</p>
+            <p class="empty-desc">No hay alumnos registrados en esta sección. Por favor, comuníquese con el
+              administrador del colegio.</p>
+          </div>
+          } @else {
+
+          <!-- BARRA DE GUARDADO MASIVO / PROGRESO -->
+          <div class="mass-save-bar-premium">
+            <div class="save-bar-info">
+              <span class="save-bar-label">
+                <strong>{{ contadorMarcados }}</strong> de <strong>{{ listaAlumnos().length }}</strong> estudiantes
+                evaluados
+              </span>
+              @if (contadorPendientes > 0) {
+              <span class="save-bar-status pending">Pendientes: {{ contadorPendientes }} alumnos</span>
+              } @else {
+              <span class="save-bar-status success">Evaluación completa</span>
+              }
+            </div>
+
+            <div class="save-bar-progress-container">
+              <div class="save-bar-progress-fill" [style.width.%]="(contadorMarcados / listaAlumnos().length) * 100">
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button (click)="guardarAsistenciaMasiva()" class="btn-mass-save-premium"
+                [disabled]="guardandoMasivo() || asistenciaLocal().size === 0">
+                @if (guardandoMasivo()) {
+                Guardando...
+                } @else if (asistenciaLocal().size === 0) {
+                Asistencia Guardada ({{ contadorMarcados }})
+                } @else {
+                Guardar Asistencia Completa ({{ asistenciaLocal().size }})
+                }
+              </button>
+
+              @if (asistenciaLocal().size === 0 && tieneFaltasOTardanzasHoy()) {
+              <button (click)="enviarAlertasPadres()" class="btn-notify-parents" [disabled]="enviandoAlertas()">
+                {{ enviandoAlertas() ? 'Enviando...' : 'Enviar reporte de tardanza/falta' }}
+              </button>
+              }
+            </div>
+          </div>
+
+          <!-- TABLA DE ALUMNOS -->
+          <div class="table-wrap-premium">
+            <table class="table-premium">
+              <thead>
+                <tr>
+                  <th style="width: 60px; text-align: center;">Nro</th>
+                  <th style="width: 120px;">DNI</th>
+                  <th>Apellidos y Nombres</th>
+                  <th style="width: 120px; text-align: center;">Estado</th>
+                  <th style="width: 320px; text-align: center;">Marcar Asistencia</th>
+                  <th>Justificación / Comentario</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of listaAlumnos(); track a.id_estudiante; let i = $index) {
+                <tr class="table-row-premium" [class.fila-pendiente]="!getEstadoAlumno(a.id_estudiante)"
+                  [class.fila-modificada]="tieneCambioPendiente(a.id_estudiante)">
+                  <td class="td-code" style="text-align: center;">{{ a.nro_orden || (i + 1) }}</td>
+                  <td class="td-dni-premium">{{ a.dni_estudiante || '—' }}</td>
+                  <td class="td-name-premium">{{ a.apellidos }}, {{ a.nombres }}</td>
+
+                  <td class="td-estado-premium" style="text-align: center;">
+                    @if (getEstadoAlumno(a.id_estudiante) === 'Presente') {
+                    <span class="badge-status-attendance present">Presente</span>
+                    } @else if (getEstadoAlumno(a.id_estudiante) === 'Tardanza') {
+                    <span class="badge-status-attendance late">Tardanza</span>
+                    } @else if (getEstadoAlumno(a.id_estudiante) === 'Falta') {
+                    <span class="badge-status-attendance absent">Falta</span>
+                    } @else {
+                    <span class="badge-status-attendance pending">Pendiente</span>
+                    }
+
+                    @if (tieneCambioPendiente(a.id_estudiante)) {
+                    <span class="dot-unsaved-change" title="Cambio pendiente de guardar"></span>
+                    }
+                  </td>
+
+                  <td class="td-actions-premium" style="text-align: center; gap: 6px;">
+                    <button (click)="marcarAsistenciaLocal(a, 'Presente')" class="btn-mark present"
+                      [class.active]="getEstadoAlumno(a.id_estudiante) === 'Presente'">
+                      Presente
+                    </button>
+                    <button (click)="marcarAsistenciaLocal(a, 'Tardanza')" class="btn-mark late"
+                      [class.active]="getEstadoAlumno(a.id_estudiante) === 'Tardanza'">
+                      Tardanza
+                    </button>
+                    <button (click)="marcarAsistenciaLocal(a, 'Falta')" class="btn-mark absent"
+                      [class.active]="getEstadoAlumno(a.id_estudiante) === 'Falta'">
+                      Falta
+                    </button>
+                  </td>
+
+                  <td class="td-comentario-premium">
+                    <input type="text" [(ngModel)]="a.comentario_temp" (ngModelChange)="actualizarComentarioLocal(a)"
+                      placeholder="Agregar motivo o comentario..." class="input-comentario-premium" />
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- BOTÓN INFERIOR DUPLICADO -->
+          <div class="bottom-action-row-premium"
+            style="display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
+            <button (click)="guardarAsistenciaMasiva()" class="btn-mass-save-premium bottom-btn"
+              [disabled]="guardandoMasivo() || asistenciaLocal().size === 0">
+              @if (guardandoMasivo()) {
+              Guardando...
+              } @else if (asistenciaLocal().size === 0) {
+              Asistencia Guardada ({{ contadorMarcados }} alumnos)
+              } @else {
+              Guardar Asistencia Completa ({{ asistenciaLocal().size }} alumnos marcados)
+              }
+            </button>
+
+            @if (asistenciaLocal().size === 0 && tieneFaltasOTardanzasHoy()) {
+            <button (click)="enviarAlertasPadres()" class="btn-notify-parents bottom-btn"
+              [disabled]="enviandoAlertas()">
+              {{ enviandoAlertas() ? 'Enviando...' : 'Enviar reporte de tardanza/falta' }}
+            </button>
+            }
+          </div>
+
+          }
+        </div>
+        }
+      </div>
+      }
+      }
+
+      <!-- SECCIÓN VISTA REPORTES -->
+      @if (vistaDocente === 'reportes') {
+      <div class="reportes-workspace-premium">
+        <div class="reportes-form-card-premium">
+          <div class="form-header-simple">
+            <h3>Generador de Reportes de Asistencia</h3>
+            <p class="subtitle">Genere descargas consolidadas en formato PDF y notifique resúmenes semanales por correo
+            </p>
+          </div>
+
+          <div class="reportes-form-grid-premium">
+            <!-- Selector de Aula -->
+            <div class="form-group-premium">
+              <label>Seleccionar Aula / Curso</label>
+              <select [(ngModel)]="reporteSeleccionadoId" (change)="onReporteAulaChange()">
+                <option value="">-- Seleccione una sección asignada --</option>
+                @for (c of misCursos(); track c.id_horario) {
+                <option [value]="c.id_horario">{{ c.grado }}° de Secundaria "{{ c.letra }}" - {{ c.curso }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Selector de Alumno -->
+            <div class="form-group-premium">
+              <label>Filtrar por Estudiante</label>
+              <select [(ngModel)]="reporteAlumnoSeleccionadoId" [disabled]="reporteAlumnos().length === 0">
+                <option value="">-- Toda la sección (General) --</option>
+                @for (a of reporteAlumnos(); track a.id_estudiante) {
+                <option [value]="a.id_estudiante">{{ a.apellidos }}, {{ a.nombres }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Tipo de Reporte -->
+            <div class="form-group-premium">
+              <label>Formato / Tipo de Reporte</label>
+              <select [(ngModel)]="tipoReporte">
+                <option value="diario">Reporte Asistencia Diaria (PDF)</option>
+                <option value="personalizado">Rango de Fechas (Excel)</option>
+                <option value="semanal">Reporte Semanal (PDF)</option>
+                <option value="mensual">Reporte Mensual (Excel)</option>
+                <option value="anual">Reporte Anual (Excel)</option>
+                <option value="record">Récord Académico (Asistencia Perfecta) (PDF)</option>
+              </select>
+            </div>
+
+            <!-- Fecha Diario -->
+            @if (tipoReporte === 'diario') {
+            <div class="form-group-premium">
+              <label>Seleccionar Fecha</label>
+              <input type="date" [(ngModel)]="reporteFecha" />
+            </div>
+            }
+
+            <!-- Rango de Fechas -->
+            @if (tipoReporte === 'personalizado') {
+            <div class="form-group-premium-row">
+              <div class="form-group-premium flex-1">
+                <label>Fecha de Inicio</label>
+                <input type="date" [(ngModel)]="reporteFechaInicio" />
+              </div>
+              <div class="form-group-premium flex-1">
+                <label>Fecha de Cierre</label>
+                <input type="date" [(ngModel)]="reporteFechaFin" />
+              </div>
+            </div>
+            }
+          </div>
+
+          <div class="reportes-actions-row-premium">
+            <button (click)="descargarReporte()" class="btn-download-report-premium">
+              Descargar Documento Reporte
+            </button>
+
+            <button (click)="enviarResumenSemanal()" class="btn-send-mail-premium"
+              [disabled]="enviandoResumen() || !reporteSeleccionadoId">
+              @if (enviandoResumen()) {
+              Procesando envíos...
+              } @else {
+              Enviar Resumen Semanal a Padres
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+
+    </div>
+  </main>
+</div>

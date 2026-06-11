@@ -1,0 +1,431 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #e8e2de;
+  /* Fondo por defecto crema */
+}
+
+/* ==========================================
+   LADO IZQUIERDO - INFORMACION INSTITUCIONAL (Ahora Crema Claro)
+   ========================================== */
+.login-left {
+  flex: 1;
+  background: #e8e2de;
+  /* <-- INVERTIDO: Fondo crema/beige */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto visual sutil de fondo */
+.login-left::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(190, 59, 67, 0.05) 0%, transparent 70%);
+  /* Un toque rojo sutil */
+  border-radius: 50%;
+}
+
+.institutional-info {
+  text-align: center;
+  color: #BE3B43;
+  /* <-- INVERTIDO: Texto en rojo institucional sobre fondo claro */
+  z-index: 1;
+  padding: 40px;
+}
+
+.school-logo {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.school-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* <-- CAMBIO IMPORTANTE: Eliminado el filtro dorado para que el logo resalte con sus colores originales */
+  filter: none;
+}
+
+.school-name {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+  /* color heredado de .institutional-info (#BE3B43) */
+}
+
+.gold-line {
+  width: 60px;
+  height: 3px;
+  /* Mantenemos la linea dorada como acento institucional, combina bien con el crema */
+  background: #d4a843;
+  margin: 0 auto 20px;
+  border-radius: 2px;
+}
+
+.school-motto {
+  font-size: 16px;
+  font-style: italic;
+  /* Mantenemos el lema en dorado como acento institucional */
+  color: #d4a843;
+  margin-bottom: 10px;
+}
+
+.school-subtitle {
+  font-size: 13px;
+  color: #7f8c8d;
+  /* Gris oscuro para lectura sobre crema */
+  letter-spacing: 0.3px;
+}
+
+.left-footer {
+  position: absolute;
+  bottom: 30px;
+  z-index: 1;
+}
+
+.year-text {
+  color: rgba(127, 140, 141, 0.5);
+  /* Color grisaceo a juego */
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   LADO DERECHO - FORMULARIO (Ahora Rojo Institucional)
+   ========================================== */
+.login-right {
+  flex: 1;
+  /* <-- INVERTIDO: Fondo rojo institucional con degradado profundo */
+  background: linear-gradient(160deg, #BE3B43 0%, #a63139 40%, #8a2930 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  /* El formulario mantiene fondo blanco para limpieza */
+  border-radius: 16px;
+  padding: 45px 40px;
+  /* Sombra adaptada para resaltar sobre fondo oscuro */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #BE3B43;
+  /* Titulo en rojo */
+  margin-bottom: 5px;
+}
+
+.form-subtitle {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin-bottom: 30px;
+}
+
+/* SELECTOR DE TIPO DE ACCESO */
+.tab-selector {
+  display: flex;
+  background: #fdfaf8;
+  border: 1px solid #e8e2de;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  color: #7f8c8d;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: white;
+  color: #BE3B43;
+  /* Texto activo en rojo */
+  box-shadow: 0 2px 8px rgba(138, 41, 48, 0.15);
+}
+
+/* CAMPOS DE ENTRADA */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #dce1e8;
+  border-radius: 10px;
+  padding: 0 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-field:focus-within {
+  /* Acento dorado institucional al enfocar */
+  border-color: #d4a843;
+  box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.1);
+}
+
+.input-icon {
+  font-size: 18px;
+  margin-right: 12px;
+  color: #95a5a6;
+}
+
+.input-field input {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.input-field input::placeholder {
+  color: #b0b8c1;
+}
+
+/* MENSAJE DE ERROR */
+.error-message {
+  background: #fdf0ed;
+  border: 1px solid #f5c6cb;
+  border-left: 4px solid #e74c3c;
+  color: #c0392b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.error-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* BOTON DE INGRESO */
+.btn-ingresar {
+  width: 100%;
+  padding: 15px;
+  /* Mantenemos el boton dorado para maxima visibilidad e identidad institucional */
+  background: linear-gradient(135deg, #d4a843 0%, #c4952f 100%);
+  color: #4a171a;
+  /* Texto oscuro para lectura sobre dorado */
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.btn-ingresar:hover {
+  background: linear-gradient(135deg, #c4952f 0%, #b08420 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 168, 67, 0.3);
+}
+
+.btn-ingresar:active {
+  transform: translateY(0);
+}
+
+.btn-arrow {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.btn-ingresar:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* TEXTO INFERIOR */
+.footer-text {
+  text-align: center;
+  font-size: 13px;
+  color: #95a5a6;
+}
+
+.link-text {
+  color: #BE3B43;
+  /* Usamos el rojo primario para links ahora que estan en recuadro blanco */
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.link-text:hover {
+  color: #a63139;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+
+  /* En modo responsive, solo mostramos el formulario. Ahora tendra el fondo rojo. */
+  .login-left {
+    display: none;
+  }
+
+  .login-right {
+    flex: 1;
+    padding: 20px;
+    background: linear-gradient(160deg, #BE3B43 0%, #8a2930 100%);
+    /* Aseguramos fondo rojo en movil */
+  }
+
+  .form-wrapper {
+    padding: 30px 25px;
+  }
+
+  .form-title {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================
+   ICONOS DIBUJADOS CON CSS (Se mantienen igual)
+   ========================================== */
+.icon-user {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #95a5a6;
+  border-radius: 50%;
+  position: relative;
+}
+
+.icon-user::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 8px;
+  border: 2px solid #95a5a6;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.icon-lock {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  background: #95a5a6;
+  border-radius: 2px;
+  position: relative;
+  margin-top: 4px;
+}
+
+.icon-lock::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 7px;
+  border: 2px solid #95a5a6;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+.icon-lock::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+.error-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: #e74c3c;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.error-icon::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 5px;
+  background: white;
+  border-radius: 1px;
+}
+
+.error-icon::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+}
